@@ -1,0 +1,25 @@
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.cache
+
+# Local pretrained checkpoint that can be downloaded again
+yolov8n.pt
+
+# Large dataset splits excluded from this GitHub snapshot
+train/
+valid/
+
+# Ignore YOLO run artifacts by default
+runs/*
+!runs/detect/
+runs/detect/*
+!runs/detect/train3/
+runs/detect/train3/*
+!runs/detect/train3/weights/
+runs/detect/train3/weights/*
+
+# Keep the trained model and metrics file in version control
+!runs/detect/train3/weights/best.pt
+!runs/detect/train3/results.csv
