@@ -1,0 +1,9 @@
+path: review_dataset
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: drone
+  1: bird
+  2: airplane
