@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 *.cache
+*.mov
+*.mp4
 
 # Local pretrained checkpoint that can be downloaded again
 yolov8n.pt
