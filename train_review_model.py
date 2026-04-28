@@ -10,7 +10,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Train the review-ready drone detector.")
     parser.add_argument("--data", default="data_review.yaml")
     parser.add_argument("--model", default=None)
-    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--epochs", type=int, default=6)
     parser.add_argument("--imgsz", type=int, default=512)
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--workers", type=int, default=2)
@@ -18,6 +18,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--project", default="runs/review")
     parser.add_argument("--name", default="drone_bird_hard_negatives")
     parser.add_argument("--patience", type=int, default=20)
+    parser.add_argument("--lr0", type=float, default=0.002)
+    parser.add_argument("--lrf", type=float, default=0.01)
+    parser.add_argument("--warmup-epochs", type=float, default=1.0)
+    parser.add_argument("--close-mosaic", type=int, default=1)
     return parser.parse_args()
 
 
@@ -57,6 +61,10 @@ def main() -> None:
         pretrained=True,
         optimizer="auto",
         patience=args.patience,
+        lr0=args.lr0,
+        lrf=args.lrf,
+        warmup_epochs=args.warmup_epochs,
+        close_mosaic=args.close_mosaic,
         cache=False,
         plots=True,
         exist_ok=True,
